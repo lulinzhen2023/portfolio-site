@@ -1,0 +1,10 @@
+body {
+  background: #f8fafc;
+  color: #212529;
+}
+.card {
+  border: none;
+}
+.navbar-brand {
+  font-weight: 600;
+}

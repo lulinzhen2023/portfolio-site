@@ -1,0 +1,37 @@
+<% layout('layout') -%>
+
+<div class="card p-4 shadow-sm">
+  <h4>编辑作品</h4>
+  <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+  <form method="post" action="/admin/projects/<%= project.id %>/edit" enctype="multipart/form-data">
+    <div class="mb-3">
+      <label class="form-label">标题</label>
+      <input name="title" class="form-control" required value="<%= project.title %>">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">简介</label>
+      <textarea name="description" class="form-control" rows="4"><%= project.description %></textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">当前图片</label><br/>
+      <% if (project.image) { %>
+        <img src="<%= project.image %>" style="max-width:200px;max-height:120px;object-fit:cover" class="mb-2">
+      <% } else { %>
+        <div class="text-muted mb-2">无</div>
+      <% } %>
+      <div>上传新图片或填外链：</div>
+      <input type="file" name="image" class="form-control mb-2">
+      <input type="text" name="image_url" class="form-control" placeholder="或粘贴图片 URL">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">项目链接（可选）</label>
+      <input name="link" class="form-control" value="<%= project.link || '' %>">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">标签（逗号分隔）</label>
+      <input name="tags" class="form-control" value="<%= project.tags || '' %>">
+    </div>
+    <button class="btn btn-primary">保存修改</button>
+    <a href="/admin" class="btn btn-link">取消</a>
+  </form>
+</div>
